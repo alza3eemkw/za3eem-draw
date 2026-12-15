@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZAEEM DRAW</title>
+<style>
+:root{--bg:#07130f;--panel:#10231c;--line:#244638;--green:#20d58a;--mint:#a6ffd5;--muted:#a8beb2}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#174b35 0,#091a13 46%,#050b09 100%);color:#f5fff9;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;min-height:100vh;padding:22px}
+main{width:min(100%,720px);margin:0 auto}
+header{text-align:center;padding:22px 0 26px}
+.logo{width:58px;height:58px;margin:0 auto 12px;border:1px solid #3c8060;border-radius:18px;display:grid;place-items:center;background:linear-gradient(145deg,#1a6846,#0b2118);font-size:28px;box-shadow:0 8px 28px #0006}
+h1{margin:0;font-size:29px;letter-spacing:1.5px;font-weight:900}
+.sub{color:var(--muted);margin:7px 0 0;font-size:14px}
+.panel{background:linear-gradient(160deg,#12271f,#0b1913);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:15px;box-shadow:0 14px 40px #0003}
+label{display:block;font-weight:750;margin-bottom:10px}
+.hint{color:var(--muted);font-size:12px;line-height:1.7;margin:-3px 0 12px}
+textarea{width:100%;height:180px;resize:vertical;border-radius:13px;border:1px solid #345a47;background:#07130e;color:#f4fff8;padding:13px;font:14px/1.8 ui-monospace,monospace;outline:none}
+textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #20d58a20}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
+.stat{background:#081710;border:1px solid #1d3d2e;border-radius:12px;padding:11px 7px;text-align:center}
+.stat b{display:block;font-size:23px;color:var(--mint)}
+.stat span{font-size:11px;color:var(--muted)}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+button{border:0;border-radius:13px;padding:14px 17px;font-weight:800;font-size:14px;cursor:pointer}
+.primary{background:linear-gradient(110deg,#27e39a,#8bffc5);color:#062116;flex:1;box-shadow:0 8px 24px #20d58a24}
+.secondary{background:#1c392c;color:#e8fff2;border:1px solid #345d47}
+button:disabled{opacity:.45;cursor:not-allowed}
+.winnerbox{display:none;text-align:center;padding:22px 12px 18px;border:1px solid #3c7558;border-radius:17px;background:radial-gradient(ellipse at 50% 0,#174c35,#0a1b13 75%)}
+.winnerbox.show{display:block}
+.winnerlabel{font-size:13px;color:#b6d9c6}
+.winnername{font-size:clamp(25px,7vw,42px);font-weight:950;color:#a6ffd5;overflow-wrap:anywhere;margin:9px 0 4px}
+.winnercaption{color:#d5f5e4;font-size:14px}
+.export{width:100%;margin-top:13px;background:#f2fff7;color:#0a2417}
+.smallnote{text-align:center;color:#8fa99a;font-size:11px;line-height:1.7;margin:15px 0}
+@media(min-width:600px){body{padding:34px}.panel{padding:22px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="logo">ð</div>
+ <h1>ZAEEM DRAW</h1>
+ <p class="sub">Ø³Ø­Ø¨ Ø¹Ø´ÙØ§Ø¦Ù â¢ Ø¨Ø³ÙØ· â¢ Ø³Ø±ÙØ¹</p>
+</header>
+<section class="panel">
+ <label for="entries">ÙØ§Ø¦ÙØ© Ø§ÙÙØ¹ÙÙÙÙ</label>
+ <p class="hint">Ø§ÙØµÙ Ø£Ø³ÙØ§Ø¡ Ø§ÙØ­Ø³Ø§Ø¨Ø§ØªØ ÙÙ Ø­Ø³Ø§Ø¨ Ø¨Ø³Ø·Ø±. Ø¥Ø°Ø§ ØªÙØ±Ø± Ø§ÙØ­Ø³Ø§Ø¨ Ø£ÙØ«Ø± ÙÙ ÙØ±Ø©Ø Ø³ÙØªÙ Ø§Ø³ØªØ¨Ø¹Ø§Ø¯Ù Ø¨Ø§ÙÙØ§ÙÙ ÙÙ Ø§ÙØ³Ø­Ø¨.</p>
+ <textarea id="entries" placeholder="@username&#10;@another_user&#10;@third_user"></textarea>
+ <div class="stats">
+  <div class="stat"><b id="eligible">0</b><span>ÙØ¤ÙÙÙÙ ÙÙØ³Ø­Ø¨</span></div>
+  <div class="stat"><b id="duplicates">0</b><span>Ø­Ø³Ø§Ø¨Ø§Øª ÙØ³ØªØ¨Ø¹Ø¯Ø©</span></div>
+  <div class="stat"><b id="total">0</b><span>Ø¥Ø¬ÙØ§ÙÙ Ø§ÙØ£Ø³Ø·Ø±</span></div>
+ </div>
+</section>
+<section class="panel">
+ <div class="actions">
+  <button class="secondary" id="check">ØªØ­Ø¯ÙØ« Ø§ÙÙØ§Ø¦ÙØ©</button>
+  <button class="secondary" id="clear">ÙØ³Ø­</button>
+ </div>
+ <div style="height:12px"></div>
+ <div class="actions">
+  <button class="primary" id="draw">ð² Ø§Ø³Ø­Ø¨ Ø§ÙÙØ§Ø¦Ø²</button>
+ </div>
+ <div class="winnerbox" id="winnerbox" aria-live="polite">
+  <div class="winnerlabel">ð Ø§ÙÙØ§Ø¦Ø² Ø¨Ø§ÙØ³Ø­Ø¨</div>
+  <div class="winnername" id="winnername"></div>
+  <div class="winnercaption">ÙØ¨Ø±ÙÙ ÙÙÙØ§Ø¦Ø²! â¤ï¸</div>
+  <button class="export" id="save">Ø­ÙØ¸ ØµÙØ±Ø© Ø§ÙØªÙÙØ¦Ø© â Ø³ØªÙØ±Ù 9:16</button>
+ </div>
+</section>
+<p class="smallnote">ÙØªÙ Ø§ÙØ³Ø­Ø¨ Ø¹Ø´ÙØ§Ø¦ÙØ§Ù ÙÙ Ø§ÙØ­Ø³Ø§Ø¨Ø§Øª ØºÙØ± Ø§ÙÙÙØ±Ø±Ø© ÙÙØ·. ØµÙØ±Ø© Ø§ÙÙØªÙØ¬Ø© Ø¨ÙÙØ§Ø³ 1080 Ã 1920 ÙÙØ§Ø³Ø¨Ø© ÙØ³ØªÙØ±Ù Ø¥ÙØ³ØªØºØ±Ø§Ù.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let currentWinner="";
+function normalize(s){return s.trim().replace(/^@/,"").toLocaleLowerCase();}
+function getEntries(){
+ const lines=$("entries").value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+ const counts=new Map(), display=new Map();
+ for(const line of lines){
+  const key=normalize(line);
+  if(!key) continue;
+  counts.set(key,(counts.get(key)||0)+1);
+  if(!display.has(key)) display.set(key,line.startsWith("@")?line:"@"+line);
+ }
+ const eligible=[], excluded=[];
+ for(const [key,count] of counts){
+  if(count===1) eligible.push(display.get(key));
+  else excluded.push(key);
+ }
+ return {lines,eligible,excluded};
+}
+function refresh(){
+ const d=getEntries();
+ $("eligible").textContent=d.eligible.length;
+ $("duplicates").textContent=d.excluded.length;
+ $("total").textContent=d.lines.length;
+ $("draw").disabled=d.eligible.length===0;
+ return d;
+}
+function randomIndex(max){
+ const a=new Uint32Array(1); crypto.getRandomValues(a);
+ return Math.floor(a[0]/(0x100000000)*max);
+}
+$("entries").addEventListener("input",()=>{currentWinner="";$("winnerbox").classList.remove("show");refresh();});
+$("check").onclick=refresh;
+$("clear").onclick=()=>{$("entries").value="";currentWinner="";$("winnerbox").classList.remove("show");refresh();};
+$("draw").onclick=()=>{
+ const d=refresh();
+ if(!d.eligible.length)return;
+ currentWinner=d.eligible[randomIndex(d.eligible.length)];
+ $("winnername").textContent=currentWinner;
+ $("winnerbox").classList.add("show");
+};
+$("save").onclick=()=>{
+ if(!currentWinner)return;
+ const c=document.createElement("canvas"); c.width=1080;c.height=1920;
+ const x=c.getContext("2d");
+ const g=x.createLinearGradient(0,0,1080,1920);
+ g.addColorStop(0,"#06150f");g.addColorStop(.48,"#10432e");g.addColorStop(1,"#030b08");
+ x.fillStyle=g;x.fillRect(0,0,c.width,c.height);
+ // soft decorative light
+ const glow=x.createRadialGradient(540,600,20,540,600,650);
+ glow.addColorStop(0,"rgba(49,230,145,.22)");glow.addColorStop(1,"rgba(49,230,145,0)");
+ x.fillStyle=glow;x.fillRect(0,0,1080,1300);
+ x.strokeStyle="rgba(153,255,202,.35)";x.lineWidth=3;
+ x.beginPath();x.roundRect(65,65,950,1790,42);x.stroke();
+ x.textAlign="center";x.direction="rtl";
+ x.fillStyle="#b4ffd5";x.font="bold 44px Arial";x.fillText("ZAEEM DRAW",540,270);
+ x.fillStyle="#ffffff";x.font="bold 88px Arial";x.fillText("ÙØ¨Ø±ÙÙ ÙÙÙØ§Ø¦Ø²",540,650);
+ x.fillStyle="#7dffbb";x.font="bold 46px Arial";x.fillText("ð",540,790);
+ // fit winner name
+ let size=86;x.font=`bold ${size}px Arial`;
+ while(x.measureText(currentWinner).width>850 && size>38){size-=3;x.font=`bold ${size}px Arial`;}
+ x.fillStyle="#ffffff";x.fillText(currentWinner,540,1010);
+ x.fillStyle="#c4e9d3";x.font="36px Arial";x.fillText("ØªÙ Ø§Ø®ØªÙØ§Ø± Ø§ÙÙØ§Ø¦Ø² Ø¹Ø´ÙØ§Ø¦ÙØ§Ù",540,1130);
+ x.fillStyle="#a4d7bb";x.font="bold 32px Arial";x.fillText("Ø´ÙØ±Ø§Ù ÙÙÙ Ø§ÙÙØ´Ø§Ø±ÙÙÙ â¤ï¸",540,1640);
+ x.fillStyle="#6b9b80";x.font="24px Arial";x.fillText("ALZAEEM",540,1740);
+ const a=document.createElement("a");a.download="zaeem-draw-winner.png";a.href=c.toDataURL("image/png");a.click();
+};
+refresh();
+</script>
+</body>
+</html>
