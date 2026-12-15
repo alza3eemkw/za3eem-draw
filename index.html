@@ -82,7 +82,7 @@ video{display:block;width:100%;max-height:68vh;aspect-ratio:9/16;object-fit:cont
 
 <section class="panel stage" id="stage" aria-labelledby="videoTitle">
  <div class="panel-head"><h2 id="videoTitle">فيديو السحب</h2><span class="step">الخطوة ٢</span></div>
- <p class="hint">مقاس عمودي 9:16 مناسب لقصص إنستغرام.</p>
+ <p class="hint">مقاس عمودي 9:16 مناسب لقصص إنستغرام. مدة الفيديو 10 ثوانٍ: 5 للاختيار و5 لإظهار الفائز.</p>
  <canvas id="drawCanvas" width="720" height="1280" aria-label="عرض حركة السحب"></canvas>
  <div class="videoBox" id="videoBox">
   <p class="hint">اكتمل الفيديو! شاهده بالأسفل، ثم شاركه مباشرة.</p>
@@ -226,7 +226,7 @@ async function runDraw() {
  $('start').disabled = true;
  $('stage').classList.add('show');
  clearPreviousVideo();
- setStatus('جاري تسجيل السحب… لا تغلق الصفحة حتى يكتمل الفيديو.');
+ setStatus('جاري تسجيل السحب… اترك الصفحة مفتوحة وفي الواجهة حتى يكتمل الفيديو خلال 10 ثوانٍ.');
  const stream = canvas.captureStream(30);
  const chunks = [];
  let recorder;
@@ -242,27 +242,53 @@ async function runDraw() {
   recorder.addEventListener('stop', resolve, { once:true });
  });
  try {
+  // نبدأ التسجيل بعد تجهيز أول إطار، ثم نعتمد ساعة واحدة ثابتة للمرحلتين.
+  drawFrame(names[0], 'يتم الاختيار بين الحسابات المؤهلة');
   recorder.start(250);
-  // خمس ثوانٍ لعرض الأسماء المتغيرة، ثم خمس ثوانٍ كاملة لإعلان الفائز.
+  const totalDuration = 10000;
   const spinDuration = 5000;
-  const spinStarted = performance.now();
-  let lastName = '';
-  while (performance.now() - spinStarted < spinDuration) {
-   const elapsed = performance.now() - spinStarted;
-   const progress = Math.min(1, elapsed / spinDuration);
-   // تباطؤ تدريجي واضح خلال الثواني الخمس.
-   const interval = 65 + Math.round(360 * progress * progress);
-   let displayedName = names[secureRandomIndex(names.length)];
-   if (names.length > 1) {
-    while (displayedName === lastName) displayedName = names[secureRandomIndex(names.length)];
-   }
-   lastName = displayedName;
-   drawFrame(displayedName, 'يتم الاختيار بين الحسابات المؤهلة');
-   await wait(Math.min(interval, Math.max(1, spinDuration - elapsed)));
-  }
-  // تثبيت النتيجة وإظهارها خمس ثوانٍ كاملة داخل الفيديو.
-  drawFrame(selected, 'تم اختيار الفائز عشوائياً', true);
-  await wait(5000);
+  const animationStartedAt = performance.now();
+  let lastName = names[0];
+  let nextNameAt = animationStartedAt;
+  let animationFrameId = 0;
+
+  await new Promise((resolve) => {
+   const render = (now) => {
+    const elapsed = now - animationStartedAt;
+
+    if (elapsed >= totalDuration) {
+     // تنتهي مرحلة إعلان الفائز عند علامة 10.000 ثانية بالضبط.
+     drawFrame(selected, 'تم اختيار الفائز عشوائياً', true);
+     resolve();
+     return;
+    }
+
+    if (elapsed < spinDuration) {
+     const progress = Math.max(0, elapsed / spinDuration);
+     // تبديل سريع في البداية، ثم تباطؤ تدريجي حتى لحظة ظهور الفائز.
+     const interval = 55 + Math.round(420 * progress * progress * progress);
+     if (now >= nextNameAt) {
+      let nextName = names[secureRandomIndex(names.length)];
+      if (names.length > 1) {
+       while (nextName === lastName) nextName = names[secureRandomIndex(names.length)];
+      }
+      lastName = nextName;
+      nextNameAt = now + interval;
+     }
+     drawFrame(lastName, 'يتم الاختيار بين الحسابات المؤهلة');
+    } else {
+     // من الثانية 5 إلى الثانية 10: الفائز ظاهر طوال الوقت.
+     drawFrame(selected, 'تم اختيار الفائز عشوائياً', true);
+    }
+
+    animationFrameId = requestAnimationFrame(render);
+   };
+
+   animationFrameId = requestAnimationFrame(render);
+  });
+
+  // انتظر اكتمال إطار التسجيل النهائي قبل إيقاف المسجل.
+  await wait(35);
   const stopPromise = stopped;
   recorder.stop();
   await stopPromise;
