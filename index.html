@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07140f">
-<meta name="description" content="ZAEEM DRAW — أداة سحب عشوائي وتسجيل فيديو النتيجة بمقاس ستوري.">
-<title>ZAEEM DRAW | سحب الفائز</title>
+<meta name="description" content="alzaeem giveaways — أداة سحب عشوائي وتسجيل فيديو النتيجة بمقاس ستوري.">
+<title>alzaeem giveaways | سحب الفائز</title>
 <style>
 :root{color-scheme:dark;--bg:#06110c;--panel:#0d2117;--panel2:#102a1d;--line:#244a35;--green:#55e6a0;--mint:#c5ffdf;--muted:#9bb8a6;--white:#f4fff8;--gold:#f2d38a;--danger:#ff9d9d}
 *{box-sizing:border-box}
@@ -22,7 +22,12 @@ h2{font-size:17px;margin:0;font-weight:850}
 .step{font-size:11px;color:var(--mint);border:1px solid #315c43;background:#102e20;border-radius:30px;padding:5px 9px;white-space:nowrap}
 .hint{font-size:12px;line-height:1.9;color:var(--muted);margin:0 0 12px}
 textarea{display:block;width:100%;min-height:172px;resize:vertical;border-radius:14px;border:1px solid #315b43;background:#06140d;color:#f0fff5;padding:13px;outline:none;font:15px/1.9 system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;text-align:right;direction:ltr;unicode-bidi:plaintext;transition:border-color .2s,box-shadow .2s}
-textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #55e6a01c}
+textarea:focus,input:focus{border-color:var(--green);box-shadow:0 0 0 3px #55e6a01c}
+input{display:block;width:100%;margin-top:7px;border-radius:12px;border:1px solid #315b43;background:#06140d;color:#f0fff5;padding:12px;outline:none;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+input::placeholder{color:#668b74;opacity:1}
+.creator-label{display:block;margin-top:15px;font-size:13px;font-weight:800;color:#dff9e9}
+.creator-label span,.creator-hint{font-size:11px;color:var(--muted);font-weight:400}
+.creator-hint{margin:5px 2px 0}
 textarea::placeholder{color:#668b74;opacity:1}
 .row-actions{display:flex;justify-content:flex-start;gap:8px;margin-top:8px}
 .text-btn{width:auto;padding:5px 9px;background:transparent;color:#b9d8c5;border:0;font-size:12px;font-weight:650}
@@ -55,7 +60,7 @@ video{display:block;width:100%;max-height:68vh;aspect-ratio:9/16;object-fit:cont
 <main>
 <header>
  <div class="logo" aria-hidden="true">🏆</div>
- <h1>alza3eem giveaways</h1>
+ <h1>alzaeem giveaways</h1>
  <p class="tag">سحب عشوائي • نتيجة واضحة • فيديو ستوري جاهز</p>
 </header>
 
@@ -64,6 +69,9 @@ video{display:block;width:100%;max-height:68vh;aspect-ratio:9/16;object-fit:cont
  <p class="hint">الصق أسماء الحسابات هنا، كل حساب في سطر مستقل. إذا تكرر الحساب، يُستبعد بالكامل من السحب حتى لو تكرر أكثر من مرتين.</p>
  <textarea id="names" dir="auto" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="أسماء حسابات المشاركين" placeholder="@username&#10;@another_user&#10;@third_user"></textarea>
  <div class="row-actions"><button class="text-btn" id="clear" type="button">مسح القائمة</button></div>
+ <label class="creator-label" for="creator">اسم أو يوزر صاحب السحب <span>(اختياري)</span></label>
+ <input id="creator" type="text" maxlength="36" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="@your_username" dir="auto">
+ <p class="creator-hint">سيظهر الاسم أسفل الفيديو.</p>
  <div class="stats" aria-live="polite">
   <div class="stat"><b id="eligible">0</b><span>حساب مؤهل</span></div>
   <div class="stat"><b id="duplicates">0</b><span>حساب مكرر مستبعد</span></div>
@@ -77,11 +85,10 @@ video{display:block;width:100%;max-height:68vh;aspect-ratio:9/16;object-fit:cont
  <p class="hint">مقاس عمودي 9:16 مناسب لقصص إنستغرام.</p>
  <canvas id="drawCanvas" width="720" height="1280" aria-label="عرض حركة السحب"></canvas>
  <div class="videoBox" id="videoBox">
-  <p class="hint">اكتمل الفيديو! شاهده بالأسفل، ثم احفظه أو شاركه.</p>
+  <p class="hint">اكتمل الفيديو! شاهده بالأسفل، ثم شاركه مباشرة.</p>
   <video id="preview" controls playsinline preload="metadata"></video>
   <div class="video-actions">
-   <button class="primary" id="download" type="button">⬇ حفظ الفيديو</button>
-   <button class="secondary" id="share" type="button">مشاركة الفيديو</button>
+   <button class="primary" id="share" type="button">مشاركة الفيديو</button>
   </div>
  </div>
 </section>
@@ -150,6 +157,7 @@ function fitText(text, maxWidth, initialSize, minSize, weight='bold') {
 }
 function drawFrame(name, subtitle, isWinner=false) {
  const w = canvas.width, h = canvas.height;
+ const creatorName = $('creator').value.trim();
  const bg = ctx.createLinearGradient(0, 0, w, h);
  bg.addColorStop(0, '#06150e'); bg.addColorStop(.48, '#12452f'); bg.addColorStop(1, '#030a07');
  ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
@@ -159,8 +167,10 @@ function drawFrame(name, subtitle, isWinner=false) {
  ctx.strokeStyle = 'rgba(179,255,213,.45)'; ctx.lineWidth = 2;
  roundedRect(ctx, 28, 28, w-56, h-56, 28); ctx.stroke();
  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.direction = 'rtl';
- ctx.fillStyle = '#b8ffda'; ctx.font = 'bold 30px Arial, Tahoma, sans-serif';
- ctx.fillText('ZAEEM DRAW', w/2, 145);
+ ctx.fillStyle = '#b8ffda'; ctx.font = 'bold 31px Arial, Tahoma, sans-serif';
+ ctx.direction = 'ltr';
+ ctx.fillText('alzaeem giveaways', w/2, 145);
+ ctx.direction = 'rtl';
  ctx.fillStyle = '#ffffff'; ctx.font = 'bold 47px Arial, Tahoma, sans-serif';
  ctx.fillText(isWinner ? 'مبروك للفائز' : 'جاري اختيار الفائز', w/2, 340);
  ctx.fillStyle = '#e9c878'; ctx.font = '58px Arial, Tahoma, sans-serif';
@@ -173,13 +183,15 @@ function drawFrame(name, subtitle, isWinner=false) {
  if (isWinner) {
   ctx.fillStyle = '#a7d9bb'; ctx.font = 'bold 23px Arial, Tahoma, sans-serif';
   ctx.fillText('شكراً لكل المشاركين ❤️', w/2, 1080);
-  ctx.fillStyle = '#6f9d81'; ctx.font = 'bold 20px Arial, Tahoma, sans-serif';
-  ctx.fillText('alza3eem__kw', w/2, 1160);
+  if (creatorName) {
+   ctx.fillStyle = '#a8d8ba'; ctx.font = 'bold 23px Arial, Tahoma, sans-serif';
+   ctx.fillText(creatorName, w/2, 1160, w-100);
+  }
  }
 }
 function chooseMimeType() {
  if (!window.MediaRecorder) return '';
- const candidates = ['video/mp4;codecs=avc1.42E01E','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'];
+ const candidates = ['video/mp4;codecs=avc1.42E01E','video/mp4','video/webm;codecs=vp8','video/webm;codecs=vp9','video/webm'];
  for (const type of candidates) {
   try { if (MediaRecorder.isTypeSupported(type)) return type; } catch (_) {}
  }
@@ -230,20 +242,27 @@ async function runDraw() {
   recorder.addEventListener('stop', resolve, { once:true });
  });
  try {
-  recorder.start(300);
-  drawFrame('استعدوا…', 'لحظات ونعلن اسم الفائز');
-  await wait(900);
-  const duration = 7600;
-  const startedAt = performance.now();
-  while (performance.now() - startedAt < duration) {
-   const progress = Math.min(1, (performance.now() - startedAt) / duration);
-   const interval = progress < .55 ? 75 : progress < .78 ? 130 : progress < .91 ? 230 : progress < .97 ? 390 : 560;
-   const displayedName = progress > .97 ? selected : names[secureRandomIndex(names.length)];
+  recorder.start(250);
+  // خمس ثوانٍ لعرض الأسماء المتغيرة، ثم خمس ثوانٍ كاملة لإعلان الفائز.
+  const spinDuration = 5000;
+  const spinStarted = performance.now();
+  let lastName = '';
+  while (performance.now() - spinStarted < spinDuration) {
+   const elapsed = performance.now() - spinStarted;
+   const progress = Math.min(1, elapsed / spinDuration);
+   // تباطؤ تدريجي واضح خلال الثواني الخمس.
+   const interval = 65 + Math.round(360 * progress * progress);
+   let displayedName = names[secureRandomIndex(names.length)];
+   if (names.length > 1) {
+    while (displayedName === lastName) displayedName = names[secureRandomIndex(names.length)];
+   }
+   lastName = displayedName;
    drawFrame(displayedName, 'يتم الاختيار بين الحسابات المؤهلة');
-   await wait(interval);
+   await wait(Math.min(interval, Math.max(1, spinDuration - elapsed)));
   }
-  drawFrame(selected, 'تم اختيارك عشوائياً', true);
-  await wait(2800);
+  // تثبيت النتيجة وإظهارها خمس ثوانٍ كاملة داخل الفيديو.
+  drawFrame(selected, 'تم اختيار الفائز عشوائياً', true);
+  await wait(5000);
   const stopPromise = stopped;
   recorder.stop();
   await stopPromise;
@@ -277,29 +296,25 @@ $('clear').addEventListener('click', () => {
  $('names').focus();
 });
 $('start').addEventListener('click', runDraw);
-$('download').addEventListener('click', () => {
- if (!videoBlob) return;
- const url = URL.createObjectURL(videoBlob);
- const link = document.createElement('a');
- link.href = url; link.download = `zaeem-draw-winner.${videoExt}`;
- document.body.appendChild(link); link.click(); link.remove();
- window.setTimeout(() => URL.revokeObjectURL(url), 60000);
- setStatus('بدأ تنزيل الفيديو. على الآيفون افتح التنزيلات، ثم شاركه أو احفظه في الصور.');
-});
 $('share').addEventListener('click', async () => {
- if (!videoBlob) return;
- const file = new File([videoBlob], `zaeem-draw-winner.${videoExt}`, { type:videoBlob.type });
+ if (!videoBlob) { setStatus('أنشئ فيديو السحب أولاً ثم شاركه.', true); return; }
+ if (!navigator.share || !navigator.canShare) {
+  setStatus('المتصفح لا يدعم مشاركة ملفات الفيديو مباشرة. جرّب Safari أو حدّثه.', true);
+  return;
+ }
+ const file = new File([videoBlob], `alzaeem-giveaways-winner.${videoExt}`, { type:videoBlob.type || (videoExt === 'mp4' ? 'video/mp4' : 'video/webm') });
  try {
-  if (navigator.canShare && navigator.canShare({ files:[file] }) && navigator.share) {
-   await navigator.share({ files:[file], title:'ZAEEM DRAW', text:'نتيجة السحب' });
-  } else {
-   setStatus('المشاركة المباشرة غير مدعومة هنا. استخدم زر حفظ الفيديو.', true);
+  if (!navigator.canShare({ files:[file] })) {
+   setStatus('هذا المتصفح لا يقبل مشاركة صيغة الفيديو الناتجة. جرّب Safari محدثاً.', true);
+   return;
   }
+  await navigator.share({ files:[file], title:'alzaeem giveaways', text:'نتيجة السحب 🎉' });
+  setStatus('تم فتح قائمة المشاركة.');
  } catch (error) {
-  if (error.name !== 'AbortError') setStatus('تعذرت المشاركة. استخدم زر حفظ الفيديو.', true);
+  if (error.name !== 'AbortError') setStatus('تعذرت مشاركة الفيديو. أعد المحاولة من جهاز أو متصفح يدعم مشاركة الملفات.', true);
  }
 });
-drawFrame('alza3eem giveaways', 'جاهز لبدء السحب');
+drawFrame('alzaeem giveaways', 'جاهز لبدء السحب');
 updateCounts();
 </script>
 </body>
