@@ -2,327 +2,305 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07140f">
-<title>ZAEEM DRAW | سحب موثّق</title>
+<meta name="description" content="ZAEEM DRAW — أداة سحب عشوائي وتسجيل فيديو النتيجة بمقاس ستوري.">
+<title>ZAEEM DRAW | سحب الفائز</title>
 <style>
-:root{color-scheme:dark;--bg:#06110d;--panel:#0d2118;--panel2:#10291f;--line:#28513b;--green:#43e6a0;--mint:#baffdc;--gold:#e9c878;--text:#f4fff8;--muted:#a2bdad;--red:#ffb4a8}
+:root{color-scheme:dark;--bg:#06110c;--panel:#0d2117;--panel2:#102a1d;--line:#244a35;--green:#55e6a0;--mint:#c5ffdf;--muted:#9bb8a6;--white:#f4fff8;--gold:#f2d38a;--danger:#ff9d9d}
 *{box-sizing:border-box}
-html{background:var(--bg);scroll-behavior:smooth}
-body{margin:0;min-height:100vh;padding:14px 11px 40px;color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(ellipse at 50% -10%,#1b553a,#0a2117 40%,#06110d 78%)}
-main{width:min(100%,700px);margin:auto}
-header{text-align:center;padding:20px 8px 22px}
-.logo{width:68px;height:68px;margin:0 auto 12px;border-radius:22px;display:grid;place-items:center;background:linear-gradient(145deg,#206d49,#0b2419);border:1px solid #4b9a70;font-size:32px;box-shadow:0 10px 35px #0006}
-.brand{font-size:clamp(29px,7vw,41px);font-weight:950;letter-spacing:2px;line-height:1.2}
-.tagline{color:var(--muted);font-size:14px;margin:8px 0 0}
-.panel{background:linear-gradient(155deg,#11291fef,#0a1b14f5);border:1px solid var(--line);border-radius:21px;padding:16px;margin-bottom:13px;box-shadow:0 16px 40px #0004}
-.head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
-h2{font-size:18px;margin:0;font-weight:850}
-.pill{font-size:11px;color:var(--mint);border:1px solid #347a54;background:#103b28;padding:5px 9px;border-radius:30px;white-space:nowrap}
-.hint{margin:0 0 11px;color:var(--muted);font-size:12px;line-height:1.9}
-textarea{width:100%;height:175px;resize:vertical;padding:13px;border-radius:14px;border:1px solid #315c45;background:#06140e;color:#effff5;outline:none;font:15px/1.9 ui-monospace,monospace;text-align:left;direction:ltr}
-textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #42e6a01c}
-.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:11px}
-.metric{background:#071810;border:1px solid #1e4430;border-radius:13px;padding:10px 3px;text-align:center;min-width:0}
-.metric b{display:block;color:var(--mint);font-size:24px;font-variant-numeric:tabular-nums}
-.metric span{font-size:10px;color:var(--muted)}
-.setting{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;font-weight:750}
-select{background:#071810;color:var(--text);border:1px solid #315c45;border-radius:11px;padding:9px 12px;font:inherit}
-.row{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}
-button{font:inherit;font-weight:850;border:0;border-radius:13px;padding:13px 12px;cursor:pointer;transition:transform .12s,opacity .12s}
-button:active{transform:scale(.985)}
-button:disabled{opacity:.4;cursor:not-allowed}
-.row button{flex:1}
-.primary{color:#062116;background:linear-gradient(110deg,#2cdb94,#a1ffd0);box-shadow:0 8px 22px #25d98d20}
-.secondary{background:#193b2b;border:1px solid #35654a;color:#eafff2}
-.ghost{background:transparent;border:1px solid #31523e;color:var(--muted)}
-.status{min-height:20px;text-align:center;color:var(--muted);font-size:12px;line-height:1.7;margin-top:9px}
-.commit{display:none;margin-top:13px;padding:13px;border:1px solid #487653;border-radius:14px;background:#071810}
-.commit.show{display:block}
-.commit h3,.proof h3{margin:0 0 7px;color:var(--mint);font-size:14px}
-.commit p,.proof p{font-size:11px;line-height:1.8;color:var(--muted);margin:5px 0}
-.hash{direction:ltr;text-align:left;overflow-wrap:anywhere;word-break:break-all;color:#e2ffed;background:#04100a;border:1px solid #244833;border-radius:9px;padding:9px;font:11px/1.7 ui-monospace,monospace;user-select:text}
-.winner{display:none}
-.winner.show{display:block}
-.winner-card{text-align:center;border:1px solid #568765;border-radius:18px;padding:22px 12px;background:radial-gradient(ellipse at 50% 0,#1b5638,#0a1b13 74%)}
-.kicker{font-size:13px;color:#c8e8d5}
-.cup{font-size:36px;margin:9px}
-.winner-name{font-size:clamp(25px,7vw,39px);font-weight:950;color:var(--mint);overflow-wrap:anywhere}
-.winner-sub{font-size:13px;color:#d5eddf;margin-top:8px}
-.winners-list{display:grid;gap:7px;margin-top:10px}
-.winner-row{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#071810;border:1px solid #234632;border-radius:11px;padding:10px 12px}
-.winner-row b{color:var(--mint);overflow-wrap:anywhere}
-.winner-row small{color:var(--muted);white-space:nowrap}
-.proof{margin-top:12px;padding:13px;border:1px solid #37654a;border-radius:14px;background:#071810}
-.proof-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.proof-actions button{font-size:12px;padding:12px 7px}
-.explain{border:1px solid #3c6248;background:#0a1c13;border-radius:13px;padding:12px;margin-top:12px}
-.explain summary{cursor:pointer;color:var(--mint);font-weight:800;font-size:13px}
-.explain p,.explain li{font-size:11px;line-height:1.9;color:var(--muted)}
-.warning{color:var(--gold)!important}
-.footer{text-align:center;color:#829f8e;font-size:11px;line-height:1.9;padding:4px 14px}
-@media(max-width:390px){.panel{padding:13px}.metric span{font-size:9px}.proof-actions{grid-template-columns:1fr}}
+html{min-height:100%;background:var(--bg)}
+body{margin:0;min-height:100vh;padding:clamp(12px,3vw,26px) 12px calc(28px + env(safe-area-inset-bottom));font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;color:var(--white);background:radial-gradient(ellipse at 50% -12%,#1b5639 0,#0b2418 42%,#06110c 78%)}
+main{width:min(100%,620px);margin:auto}
+header{text-align:center;padding:17px 8px 22px}
+.logo{width:62px;height:62px;margin:0 auto 12px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(145deg,#24744d,#0c281b);border:1px solid #4c9c70;box-shadow:0 8px 30px #0005;font-size:29px}
+h1{direction:ltr;font-size:clamp(30px,8vw,39px);letter-spacing:2px;line-height:1.15;margin:0;font-weight:950}
+.tag{font-size:13px;color:var(--muted);margin:8px 0 0;line-height:1.8}
+.panel{background:linear-gradient(155deg,rgba(17,43,30,.97),rgba(8,25,17,.98));border:1px solid var(--line);border-radius:21px;padding:clamp(14px,4vw,19px);margin-bottom:14px;box-shadow:0 16px 40px #0003}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px}
+h2{font-size:17px;margin:0;font-weight:850}
+.step{font-size:11px;color:var(--mint);border:1px solid #315c43;background:#102e20;border-radius:30px;padding:5px 9px;white-space:nowrap}
+.hint{font-size:12px;line-height:1.9;color:var(--muted);margin:0 0 12px}
+textarea{display:block;width:100%;min-height:172px;resize:vertical;border-radius:14px;border:1px solid #315b43;background:#06140d;color:#f0fff5;padding:13px;outline:none;font:15px/1.9 system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;text-align:right;direction:ltr;unicode-bidi:plaintext;transition:border-color .2s,box-shadow .2s}
+textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #55e6a01c}
+textarea::placeholder{color:#668b74;opacity:1}
+.row-actions{display:flex;justify-content:flex-start;gap:8px;margin-top:8px}
+.text-btn{width:auto;padding:5px 9px;background:transparent;color:#b9d8c5;border:0;font-size:12px;font-weight:650}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.stat{background:#071810;border:1px solid #1d432e;border-radius:13px;text-align:center;padding:10px 6px}
+.stat b{display:block;color:var(--mint);font-size:25px;line-height:1.25;font-variant-numeric:tabular-nums}
+.stat span{font-size:11px;color:var(--muted)}
+button{font-family:inherit;touch-action:manipulation;cursor:pointer}
+button:focus-visible{outline:3px solid #baffd7;outline-offset:3px}
+button:disabled{opacity:.48;cursor:not-allowed}
+.primary,.secondary{width:100%;border-radius:14px;padding:15px 12px;font-size:15px;font-weight:900}
+.primary{border:0;background:linear-gradient(110deg,#35d88f,#b2ffcf);color:#062116;margin-top:13px;box-shadow:0 8px 22px #1cc77b26}
+.primary:active{transform:translateY(1px)}
+.secondary{background:#173b29;color:#eafff2;border:1px solid #35664a;margin-top:9px}
+.status{min-height:24px;text-align:center;color:#b8d4c2;font-size:12px;line-height:1.8;margin:10px 3px 0}
+.status.error{color:var(--danger)}
+.stage{display:none}.stage.show{display:block}
+canvas{width:100%;height:auto;aspect-ratio:9/16;display:block;border-radius:15px;background:#07150f;border:1px solid #37654a}
+.videoBox{display:none;margin-top:13px}.videoBox.show{display:block}
+video{display:block;width:100%;max-height:68vh;aspect-ratio:9/16;object-fit:contain;border-radius:13px;background:#000}
+.video-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.video-actions button{min-width:0}
+.note{font-size:11px;color:#829f8e;line-height:1.9;text-align:center;margin:13px 9px 0}
+.hidden{display:none!important}
+@media(max-width:380px){.panel{border-radius:17px}.video-actions{grid-template-columns:1fr}.stats{gap:7px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main>
 <header>
- <div class="logo">🏆</div>
- <div class="brand">ZAEEM DRAW</div>
- <p class="tagline">سحب عشوائي • خطوات واضحة • نتيجة قابلة للتحقق</p>
+ <div class="logo" aria-hidden="true">🏆</div>
+ <h1>ZAEEM DRAW</h1>
+ <p class="tag">سحب عشوائي • نتيجة واضحة • فيديو ستوري جاهز</p>
 </header>
 
-<section class="panel">
- <div class="head"><h2>قائمة المشاركين</h2><span class="pill">كل حساب بسطر</span></div>
- <p class="hint">الصق أسماء الحسابات كما هي. إذا ظهر الحساب أكثر من مرة، يُستبعد بالكامل ولا يدخل السحب.</p>
- <textarea id="entries" spellcheck="false" placeholder="@username&#10;@another_user&#10;@third_user"></textarea>
- <div class="metrics">
-  <div class="metric"><b id="eligible">0</b><span>مؤهلون للسحب</span></div>
-  <div class="metric"><b id="excluded">0</b><span>حسابات مكررة مستبعدة</span></div>
-  <div class="metric"><b id="total">0</b><span>التعليقات المدخلة</span></div>
+<section class="panel" aria-labelledby="participantsTitle">
+ <div class="panel-head"><h2 id="participantsTitle">قائمة المشاركين</h2><span class="step">الخطوة ١</span></div>
+ <p class="hint">الصق أسماء الحسابات هنا، كل حساب في سطر مستقل. إذا تكرر الحساب، يُستبعد بالكامل من السحب حتى لو تكرر أكثر من مرتين.</p>
+ <textarea id="names" dir="auto" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="أسماء حسابات المشاركين" placeholder="@username&#10;@another_user&#10;@third_user"></textarea>
+ <div class="row-actions"><button class="text-btn" id="clear" type="button">مسح القائمة</button></div>
+ <div class="stats" aria-live="polite">
+  <div class="stat"><b id="eligible">0</b><span>حساب مؤهل</span></div>
+  <div class="stat"><b id="duplicates">0</b><span>حساب مكرر مستبعد</span></div>
  </div>
- <details class="explain">
-  <summary>شلون يتم احتساب المشاركين؟</summary>
-  <p>يعتمد البرنامج اسم الحساب بعد إزالة علامة @ والمسافات المحيطة، ويتجاهل اختلاف الأحرف الكبيرة والصغيرة. الحساب الذي يتكرر يُستبعد بالكامل. التعليقات الفارغة لا تُحتسب.</p>
- </details>
+ <button class="primary" id="start" type="button" disabled>🎲 ابدأ السحب</button>
+ <div class="status" id="status" role="status" aria-live="polite">أضف أسماء المشاركين للبدء.</div>
 </section>
 
-<section class="panel">
- <div class="setting"><span>عدد الفائزين</span>
-  <select id="winnerCount" aria-label="عدد الفائزين">
-   <option value="1">فائز واحد</option><option value="2">فائزان</option><option value="3">3 فائزين</option><option value="4">4 فائزين</option><option value="5">5 فائزين</option>
-  </select>
- </div>
- <div class="row"><button class="ghost" id="clear">مسح القائمة</button><button class="secondary" id="refresh">تحديث العدد</button></div>
- <div class="row"><button class="primary" id="prepare" disabled>① جهّز السحب واعرض البصمة</button></div>
- <div class="commit" id="commitBox">
-  <h3>بصمة الجولة قبل إعلان النتيجة</h3>
-  <p>هذه البصمة مرتبطة بقائمة المشاركين المؤهلين، وعدد الفائزين، ووقت التجهيز، والقيمة العشوائية المخفية. انسخها أو صوّرها قبل الضغط على كشف الفائز.</p>
-  <div class="hash" id="commitHash"></div>
-  <div class="row"><button class="secondary" id="copyCommit">نسخ البصمة</button><button class="primary" id="reveal">② اكشف الفائز</button></div>
- </div>
- <div class="status" id="status" aria-live="polite"></div>
-</section>
-
-<section class="panel winner" id="winnerArea">
- <div class="winner-card">
-  <div class="kicker">نتيجة السحب</div><div class="cup">🏆</div>
-  <div class="winner-name" id="mainWinner">—</div>
-  <div class="winner-sub">مبروك للفائز! ❤️</div>
- </div>
- <div class="winners-list" id="winnerList"></div>
- <div class="proof">
-  <h3>بيانات التحقق من الجولة</h3>
-  <p>قيمة السحب العشوائية (تظهر بعد الكشف):</p><div class="hash" id="seedValue"></div>
-  <p>البصمة قبل الكشف:</p><div class="hash" id="commitBefore"></div>
-  <p>البصمة المحسوبة بعد الكشف:</p><div class="hash" id="commitAfter"></div>
-  <p id="verifyStatus"></p>
-  <p id="proofMeta"></p>
-  <p class="warning">للتأكد من أن البصمة كانت موجودة قبل إعلان النتيجة، احتفظ بصورة أو تسجيل شاشة للبصمة قبل الضغط على «اكشف الفائز». البصمة وحدها لا تثبت أن قائمة التعليقات الأصلية كاملة.</p>
- </div>
- <div class="proof-actions">
-  <button class="primary" id="saveStory">حفظ صورة الستوري</button>
-  <button class="secondary" id="saveProof">تنزيل ملف إثبات JSON</button>
-  <button class="secondary" id="drawAgain">جولة أخرى من الباقين</button>
-  <button class="ghost" id="newSession">بدء سحب جديد</button>
+<section class="panel stage" id="stage" aria-labelledby="videoTitle">
+ <div class="panel-head"><h2 id="videoTitle">فيديو السحب</h2><span class="step">الخطوة ٢</span></div>
+ <p class="hint">مقاس عمودي 9:16 مناسب لقصص إنستغرام.</p>
+ <canvas id="drawCanvas" width="720" height="1280" aria-label="عرض حركة السحب"></canvas>
+ <div class="videoBox" id="videoBox">
+  <p class="hint">اكتمل الفيديو! شاهده بالأسفل، ثم احفظه أو شاركه.</p>
+  <video id="preview" controls playsinline preload="metadata"></video>
+  <div class="video-actions">
+   <button class="primary" id="download" type="button">⬇ حفظ الفيديو</button>
+   <button class="secondary" id="share" type="button">مشاركة الفيديو</button>
+  </div>
  </div>
 </section>
-
-<p class="footer">ZAEEM DRAW<br>تُنفّذ القرعة على هذا الجهاز باستخدام مولّد عشوائي تشفيري من المتصفح وخوارزمية اختيار دون تكرار.</p>
+<p class="note">يُختار الفائز عشوائياً من الحسابات المؤهلة بعد استبعاد الحسابات المكررة. تأكد من صحة قائمة المشاركين واكتمالها قبل بدء السحب. الفيديو يعرض عملية السحب والنتيجة، ولا يستورد تعليقات إنستغرام تلقائياً.</p>
 </main>
-
 <script>
-"use strict";
+'use strict';
 const $ = id => document.getElementById(id);
-const encoder = new TextEncoder();
-let drawn = new Set();
-let pending = null;
-let latest = [];
-let proof = null;
+const canvas = $('drawCanvas');
+const ctx = canvas.getContext('2d');
+let videoBlob = null;
+let videoUrl = null;
+let videoExt = 'webm';
+let busy = false;
 
-function normalized(s){return s.trim().replace(/^@+/,"").toLowerCase();}
-function getData(){
- const lines=$("entries").value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
- const counts=new Map(),labels=new Map();
- for(const line of lines){
-  const key=normalized(line); if(!key) continue;
-  counts.set(key,(counts.get(key)||0)+1);
-  if(!labels.has(key)) labels.set(key,"@"+line.replace(/^@+/,""));
+function normalizeAccount(value) {
+ return value.trim().replace(/[\u200B-\u200D\uFEFF]/g, '').replace(/^@+/, '').toLocaleLowerCase('en-US');
+}
+function getParticipants() {
+ const lines = $('names').value.split(/\r?\n/).map(v => v.trim()).filter(Boolean);
+ const counts = new Map();
+ const labels = new Map();
+ for (const line of lines) {
+  const key = normalizeAccount(line);
+  if (!key) continue;
+  counts.set(key, (counts.get(key) || 0) + 1);
+  if (!labels.has(key)) labels.set(key, '@' + line.replace(/^@+/, '').trim());
  }
- const eligible=[],duplicates=[];
- for(const [key,count] of counts){if(count===1)eligible.push({key,label:labels.get(key)});else duplicates.push(key);}
- return {lines,eligible,duplicates};
+ const eligible = [];
+ let duplicateCount = 0;
+ for (const [key, count] of counts) {
+  if (count === 1) eligible.push(labels.get(key));
+  else duplicateCount++;
+ }
+ return { eligible, duplicateCount };
 }
-function refresh(){
- const d=getData();
- $("eligible").textContent=d.eligible.length;
- $("excluded").textContent=d.duplicates.length;
- $("total").textContent=d.lines.length;
- $("prepare").disabled=d.eligible.length===0;
- return d;
+function updateCounts() {
+ const result = getParticipants();
+ $('eligible').textContent = result.eligible.length.toLocaleString('en-US');
+ $('duplicates').textContent = result.duplicateCount.toLocaleString('en-US');
+ $('start').disabled = busy || result.eligible.length === 0;
+ return result.eligible;
 }
-function randomHex(bytes=32){
- const a=new Uint8Array(bytes);crypto.getRandomValues(a);
- return Array.from(a,x=>x.toString(16).padStart(2,"0")).join("");
+function secureRandomIndex(max) {
+ if (!Number.isSafeInteger(max) || max < 1) throw new Error('لا توجد حسابات مؤهلة للسحب.');
+ if (!window.crypto || !crypto.getRandomValues) throw new Error('المتصفح لا يوفر مولّد أرقام عشوائية آمن. حدّث المتصفح وحاول مرة أخرى.');
+ const range = 0x100000000;
+ const limit = range - (range % max);
+ const values = new Uint32Array(1);
+ do { crypto.getRandomValues(values); } while (values[0] >= limit);
+ return values[0] % max;
 }
-async function sha256(text){
- const out=await crypto.subtle.digest("SHA-256",encoder.encode(text));
- return Array.from(new Uint8Array(out),b=>b.toString(16).padStart(2,"0")).join("");
+function roundedRect(c, x, y, w, h, r) {
+ c.beginPath();
+ if (typeof c.roundRect === 'function') c.roundRect(x, y, w, h, r);
+ else c.rect(x, y, w, h);
 }
-function canonicalPayload(seed,keys,count,preparedAt){
- return JSON.stringify({version:1,algorithm:"ZAEEM-DRAW-SHA256-REJECTION-V1",seed,eligibleKeys:keys,winnerCount:count,preparedAt});
+function fitText(text, maxWidth, initialSize, minSize, weight='bold') {
+ let size = initialSize;
+ ctx.font = `${weight} ${size}px Arial, Tahoma, sans-serif`;
+ while (ctx.measureText(text).width > maxWidth && size > minSize) {
+  size -= 2;
+  ctx.font = `${weight} ${size}px Arial, Tahoma, sans-serif`;
+ }
+ return size;
 }
-function hexToBigInt(hex){return BigInt("0x"+hex);}
-async function deterministicIndex(seed,round,poolLength){
- const range=1n<<256n,mod=BigInt(poolLength),limit=range-(range%mod);
- for(let attempt=0;;attempt++){
-  const h=await sha256(seed+"|"+round+"|"+attempt);
-  const n=hexToBigInt(h);
-  if(n<limit)return Number(n%mod);
+function drawFrame(name, subtitle, isWinner=false) {
+ const w = canvas.width, h = canvas.height;
+ const bg = ctx.createLinearGradient(0, 0, w, h);
+ bg.addColorStop(0, '#06150e'); bg.addColorStop(.48, '#12452f'); bg.addColorStop(1, '#030a07');
+ ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+ const glow = ctx.createRadialGradient(w/2, 420, 20, w/2, 420, 500);
+ glow.addColorStop(0, 'rgba(69,239,157,.25)'); glow.addColorStop(1, 'rgba(69,239,157,0)');
+ ctx.fillStyle = glow; ctx.fillRect(0, 0, w, h);
+ ctx.strokeStyle = 'rgba(179,255,213,.45)'; ctx.lineWidth = 2;
+ roundedRect(ctx, 28, 28, w-56, h-56, 28); ctx.stroke();
+ ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.direction = 'rtl';
+ ctx.fillStyle = '#b8ffda'; ctx.font = 'bold 30px Arial, Tahoma, sans-serif';
+ ctx.fillText('ZAEEM DRAW', w/2, 145);
+ ctx.fillStyle = '#ffffff'; ctx.font = 'bold 47px Arial, Tahoma, sans-serif';
+ ctx.fillText(isWinner ? 'مبروك للفائز' : 'جاري اختيار الفائز', w/2, 340);
+ ctx.fillStyle = '#e9c878'; ctx.font = '58px Arial, Tahoma, sans-serif';
+ ctx.fillText(isWinner ? '🏆' : '✦', w/2, 455);
+ ctx.fillStyle = isWinner ? '#a8ffd0' : '#ffffff';
+ fitText(name, w-100, isWinner ? 49 : 37, 20);
+ ctx.fillText(name, w/2, 650, w-90);
+ ctx.fillStyle = '#d2efde'; ctx.font = '24px Arial, Tahoma, sans-serif';
+ ctx.fillText(subtitle, w/2, 760);
+ if (isWinner) {
+  ctx.fillStyle = '#a7d9bb'; ctx.font = 'bold 23px Arial, Tahoma, sans-serif';
+  ctx.fillText('شكراً لكل المشاركين ❤️', w/2, 1080);
+  ctx.fillStyle = '#6f9d81'; ctx.font = 'bold 20px Arial, Tahoma, sans-serif';
+  ctx.fillText('ALZAEEM', w/2, 1160);
  }
 }
-async function prepare(){
- const d=refresh();
- const pool=d.eligible.filter(p=>!drawn.has(p.key));
- const count=Math.min(Number($("winnerCount").value),pool.length);
- if(!count){$("status").textContent="ماكو مشاركين مؤهلين متبقين.";return;}
- if(!crypto||!crypto.getRandomValues||!crypto.subtle){$("status").textContent="المتصفح لا يدعم أدوات التشفير المطلوبة. افتح الصفحة في Safari أو Chrome محدث.";return;}
- const seed=randomHex(32);
- const preparedAt=new Date().toISOString();
- const keys=pool.map(p=>p.key);
- const payload=canonicalPayload(seed,keys,count,preparedAt);
- const commitment=await sha256(payload);
- pending={seed,preparedAt,keys,pool,count,payload,commitment};
- setLocked(true);
- $("commitHash").textContent=commitment;
- $("commitBox").classList.add("show");
- $("reveal").disabled=false;
- $("status").textContent="تم تجهيز الجولة. احفظ البصمة الآن قبل كشف النتيجة.";
-}
-async function reveal(){
- if(!pending)return;
- $("reveal").disabled=true;
- const p=pending;
- const pool=[...p.pool],winners=[];
- for(let i=0;i<p.count;i++){
-  const index=await deterministicIndex(p.seed,i,pool.length);
-  winners.push(pool.splice(index,1)[0]);
+function chooseMimeType() {
+ if (!window.MediaRecorder) return '';
+ const candidates = ['video/mp4;codecs=avc1.42E01E','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'];
+ for (const type of candidates) {
+  try { if (MediaRecorder.isTypeSupported(type)) return type; } catch (_) {}
  }
- const after=await sha256(p.payload);
- const verified=after===p.commitment;
- latest=winners;
- winners.forEach(w=>drawn.add(w.key));
- proof={
-  format:"ZAEEM-DRAW-PROOF-1",
-  algorithm:"ZAEEM-DRAW-SHA256-REJECTION-V1",
-  preparedAt:p.preparedAt,
-  revealedAt:new Date().toISOString(),
-  seed:p.seed,
-  eligibleKeys:p.keys,
-  eligibleDisplayNames:p.pool.map(x=>x.label),
-  winnerCount:p.count,
-  winners:winners.map(x=>({key:x.key,username:x.label})),
-  commitmentBeforeReveal:p.commitment,
-  commitmentRecomputedAfterReveal:after,
-  commitmentMatches:verified,
-  note:"This file lets others recompute the commitment and deterministic draw. It does not independently prove that the original comment list was complete or that the page code was unmodified."
- };
- $("mainWinner").textContent=winners[0].label;
- const list=$("winnerList");list.replaceChildren();
- winners.forEach((w,i)=>{const r=document.createElement("div");r.className="winner-row";const b=document.createElement("b");b.textContent=w.label;const s=document.createElement("small");s.textContent="الفائز "+(i+1);r.append(b,s);list.append(r);});
- $("seedValue").textContent=p.seed;
- $("commitBefore").textContent=p.commitment;
- $("commitAfter").textContent=after;
- $("verifyStatus").textContent=verified?"✓ تطابقت البصمتان: بيانات الجولة لم تتغير بعد تجهيز البصمة.":"⚠ لم تتطابق البصمتان؛ لا تعتمد هذه النتيجة.";
- $("verifyStatus").style.color=verified?"#baffdc":"#ffb4a8";
- $("proofMeta").textContent=`المؤهلون في هذه الجولة: ${p.pool.length} • عدد الفائزين: ${p.count} • وقت التجهيز: ${p.preparedAt}`;
- $("proofMeta").textContent += " • الخوارزمية: SHA-256 مع اختيار دون إرجاع";
- $("winnerArea").classList.add("show");
- $("status").textContent=verified?"تم كشف النتيجة واجتازت مطابقة البصمة.":"تعذر التحقق من البصمة.";
- $("winnerArea").scrollIntoView({behavior:"smooth",block:"nearest"});
+ return '';
 }
-function setLocked(locked){
- $("entries").disabled=locked;
- $("winnerCount").disabled=locked;
- $("refresh").disabled=locked;
- $("clear").disabled=locked;
- $("entries").style.opacity=locked?".72":"1";
+const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+function setStatus(message, isError=false) {
+ $('status').textContent = message;
+ $('status').classList.toggle('error', isError);
 }
-function resetAll(){
- drawn.clear();latest=[];pending=null;proof=null;setLocked(false);
- $("winnerArea").classList.remove("show");$("commitBox").classList.remove("show");
- $("status").textContent="تم تصفير الجولة.";refresh();
+function clearPreviousVideo() {
+ videoBlob = null;
+ $('videoBox').classList.remove('show');
+ $('preview').pause();
+ $('preview').removeAttribute('src');
+ $('preview').load();
+ if (videoUrl) { URL.revokeObjectURL(videoUrl); videoUrl = null; }
 }
-function downloadBlob(blob,name){
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");a.href=url;a.download=name;
- document.body.appendChild(a);a.click();a.remove();
- setTimeout(()=>URL.revokeObjectURL(url),60000);
-}
-function createStoryBlob(){
- return new Promise((resolve,reject)=>{
-  const canvas=document.createElement("canvas");canvas.width=1080;canvas.height=1920;
-  const ctx=canvas.getContext("2d");if(!ctx){reject(new Error("Canvas unavailable"));return;}
-  const grad=ctx.createLinearGradient(0,0,1080,1920);
-  grad.addColorStop(0,"#06150e");grad.addColorStop(.48,"#12452f");grad.addColorStop(1,"#030a07");
-  ctx.fillStyle=grad;ctx.fillRect(0,0,1080,1920);
-  const glow=ctx.createRadialGradient(540,650,20,540,650,680);
-  glow.addColorStop(0,"rgba(69,239,157,.23)");glow.addColorStop(1,"rgba(69,239,157,0)");
-  ctx.fillStyle=glow;ctx.fillRect(0,0,1080,1450);
-  ctx.strokeStyle="rgba(179,255,213,.42)";ctx.lineWidth=3;ctx.beginPath();ctx.roundRect(62,62,956,1796,42);ctx.stroke();
-  ctx.textAlign="center";ctx.direction="rtl";
-  ctx.fillStyle="#b8ffda";ctx.font="bold 48px Arial";ctx.fillText("ZAEEM DRAW",540,260);
-  ctx.fillStyle="#fff";ctx.font="bold 88px Arial";ctx.fillText("مبروك للفائز",540,600);
-  ctx.fillStyle="#e9c878";ctx.font="76px Arial";ctx.fillText("🏆",540,760);
-  let size=88;ctx.font=`bold ${size}px Arial`;
-  while(ctx.measureText(latest[0].label).width>850&&size>38){size-=3;ctx.font=`bold ${size}px Arial`;}
-  ctx.fillStyle="#a8ffd0";ctx.fillText(latest[0].label,540,960);
-  if(latest.length>1){
-   ctx.fillStyle="#fff";ctx.font="bold 35px Arial";ctx.fillText("الفائزون",540,1120);
-   ctx.font="32px Arial";latest.slice(1).forEach((w,i)=>ctx.fillText(`${i+2}. ${w.label}`,540,1190+i*62));
-  }
-  ctx.fillStyle="#d2efde";ctx.font="36px Arial";ctx.fillText("تم الاختيار بشكل عشوائي",540,1510);
-  ctx.fillStyle="#a7d9bb";ctx.font="bold 31px Arial";ctx.fillText("شكراً لكل المشاركين ❤️",540,1660);
-  ctx.fillStyle="#6f9d81";ctx.font="24px Arial";ctx.fillText("ALZAEEM",540,1760);
-  canvas.toBlob(blob=>blob?resolve(blob):reject(new Error("PNG creation failed")),"image/png");
+async function runDraw() {
+ if (busy) return;
+ const names = updateCounts();
+ if (!names.length) { setStatus('أضف حساباً مؤهلاً واحداً على الأقل.', true); return; }
+ if (!canvas.captureStream || !window.MediaRecorder) {
+  setStatus('تسجيل الفيديو غير مدعوم في هذا المتصفح. جرّب تحديث Safari أو Chrome.', true); return;
+ }
+ const mime = chooseMimeType();
+ if (!mime) { setStatus('لم نعثر على صيغة فيديو مدعومة. جرّب متصفحاً محدثاً.', true); return; }
+ let selected;
+ try { selected = names[secureRandomIndex(names.length)]; }
+ catch (error) { setStatus(error.message || 'تعذر اختيار الفائز.', true); return; }
+ busy = true;
+ $('start').disabled = true;
+ $('stage').classList.add('show');
+ clearPreviousVideo();
+ setStatus('جاري تسجيل السحب… لا تغلق الصفحة حتى يكتمل الفيديو.');
+ const stream = canvas.captureStream(30);
+ const chunks = [];
+ let recorder;
+ try {
+  recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 4500000 });
+ } catch (error) {
+  stream.getTracks().forEach(track => track.stop()); busy = false; updateCounts();
+  setStatus('تعذر تشغيل تسجيل الفيديو. حدّث المتصفح وحاول مرة أخرى.', true); return;
+ }
+ const stopped = new Promise((resolve, reject) => {
+  recorder.addEventListener('dataavailable', event => { if (event.data && event.data.size) chunks.push(event.data); });
+  recorder.addEventListener('error', () => reject(new Error('حدث خطأ أثناء تسجيل الفيديو.')) , { once:true });
+  recorder.addEventListener('stop', resolve, { once:true });
  });
-}
-async function saveStory(){
- if(!latest.length)return;
- const button=$("saveStory");button.disabled=true;
- $("status").textContent="جاري تجهيز صورة الستوري...";
- try{
-  const blob=await createStoryBlob();
-  const file=new File([blob],"zaeem-draw-winner.png",{type:"image/png"});
-  if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
-   await navigator.share({files:[file],title:"ZAEEM DRAW"});
-   $("status").textContent="اختر «حفظ الصورة» من قائمة المشاركة لحفظها في الصور.";
-  }else{
-   downloadBlob(blob,"zaeem-draw-winner.png");
-   $("status").textContent="بدأ تنزيل الصورة. افتح التنزيلات ثم احفظ الصورة في ألبوم الصور.";
+ try {
+  recorder.start(300);
+  drawFrame('استعدوا…', 'لحظات ونعلن اسم الفائز');
+  await wait(900);
+  const duration = 7600;
+  const startedAt = performance.now();
+  while (performance.now() - startedAt < duration) {
+   const progress = Math.min(1, (performance.now() - startedAt) / duration);
+   const interval = progress < .55 ? 75 : progress < .78 ? 130 : progress < .91 ? 230 : progress < .97 ? 390 : 560;
+   const displayedName = progress > .97 ? selected : names[secureRandomIndex(names.length)];
+   drawFrame(displayedName, 'يتم الاختيار بين الحسابات المؤهلة');
+   await wait(interval);
   }
- }catch(e){
-  if(e.name==="AbortError")$("status").textContent="تم إلغاء المشاركة.";
-  else $("status").textContent="لم يكتمل الحفظ. افتح الموقع في Safari مباشرة وجرّب مرة أخرى.";
- }finally{button.disabled=false;}
+  drawFrame(selected, 'تم اختيارك عشوائياً', true);
+  await wait(2800);
+  const stopPromise = stopped;
+  recorder.stop();
+  await stopPromise;
+  const blob = new Blob(chunks, { type: mime.split(';')[0] || mime });
+  if (!blob.size) throw new Error('انتهى التسجيل لكن ملف الفيديو فارغ. حاول مرة أخرى.');
+  videoBlob = blob;
+  videoExt = mime.includes('mp4') ? 'mp4' : 'webm';
+  videoUrl = URL.createObjectURL(blob);
+  $('preview').src = videoUrl;
+  $('videoBox').classList.add('show');
+  setStatus(`اكتمل السحب! الفائز: ${selected} — الفيديو جاهز.`);
+  $('videoBox').scrollIntoView({ behavior:'smooth', block:'nearest' });
+ } catch (error) {
+  if (recorder && recorder.state !== 'inactive') { try { recorder.stop(); } catch (_) {} }
+  setStatus(error.message || 'تعذر إكمال الفيديو. حاول مرة أخرى.', true);
+ } finally {
+  stream.getTracks().forEach(track => track.stop());
+  busy = false;
+  updateCounts();
+ }
 }
-function saveProof(){
- if(!proof)return;
- downloadBlob(new Blob([JSON.stringify(proof,null,2)],{type:"application/json"}),"zaeem-draw-proof.json");
- $("status").textContent="تم تنزيل ملف الإثبات JSON.";
-}
-async function copyCommit(){
- if(!pending)return;
- try{await navigator.clipboard.writeText(pending.commitment);$("status").textContent="تم نسخ البصمة.";}
- catch(e){$("status").textContent="اضغط مطولاً على البصمة لنسخها.";}
-}
-$("entries").addEventListener("input",()=>{resetAll();$("status").textContent="تغيّرت القائمة؛ أُلغيت الجولة السابقة ويجب تجهيز بصمة جديدة.";});
-$("refresh").onclick=()=>{const d=refresh();$("status").textContent=`تم تحديث العدد: ${d.eligible.length} مؤهلين.`;};
-$("clear").onclick=()=>{$("entries").value="";resetAll();$("status").textContent="تم مسح القائمة."};
-$("prepare").onclick=prepare;$("reveal").onclick=reveal;
-$("copyCommit").onclick=copyCommit;$("saveStory").onclick=saveStory;$("saveProof").onclick=saveProof;
-$("drawAgain").onclick=prepare;$("newSession").onclick=resetAll;
-refresh();
+$('names').addEventListener('input', () => {
+ updateCounts(); clearPreviousVideo();
+ if (!busy) setStatus('تم تحديث قائمة المشاركين.');
+});
+$('clear').addEventListener('click', () => {
+ if (busy) return;
+ $('names').value = '';
+ clearPreviousVideo(); updateCounts();
+ setStatus('تم مسح القائمة.');
+ $('names').focus();
+});
+$('start').addEventListener('click', runDraw);
+$('download').addEventListener('click', () => {
+ if (!videoBlob) return;
+ const url = URL.createObjectURL(videoBlob);
+ const link = document.createElement('a');
+ link.href = url; link.download = `zaeem-draw-winner.${videoExt}`;
+ document.body.appendChild(link); link.click(); link.remove();
+ window.setTimeout(() => URL.revokeObjectURL(url), 60000);
+ setStatus('بدأ تنزيل الفيديو. على الآيفون افتح التنزيلات، ثم شاركه أو احفظه في الصور.');
+});
+$('share').addEventListener('click', async () => {
+ if (!videoBlob) return;
+ const file = new File([videoBlob], `zaeem-draw-winner.${videoExt}`, { type:videoBlob.type });
+ try {
+  if (navigator.canShare && navigator.canShare({ files:[file] }) && navigator.share) {
+   await navigator.share({ files:[file], title:'ZAEEM DRAW', text:'نتيجة السحب' });
+  } else {
+   setStatus('المشاركة المباشرة غير مدعومة هنا. استخدم زر حفظ الفيديو.', true);
+  }
+ } catch (error) {
+  if (error.name !== 'AbortError') setStatus('تعذرت المشاركة. استخدم زر حفظ الفيديو.', true);
+ }
+});
+drawFrame('ZAEEM DRAW', 'جاهز لبدء السحب');
+updateCounts();
 </script>
 </body>
 </html>
