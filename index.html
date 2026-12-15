@@ -2,319 +2,326 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#07130f">
-<title>ZAEEM DRAW | سحب الفائزين</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07140f">
+<title>ZAEEM DRAW | سحب موثّق</title>
 <style>
-:root{
-  --bg:#06110d;--panel:#0d2119;--panel2:#10291f;--line:#234b38;
-  --green:#42e6a0;--mint:#b5ffdc;--gold:#e9c878;--text:#f3fff8;--muted:#9cb9a8;
-  --danger:#ff9d9d;--shadow:0 18px 48px #0005;
-}
+:root{color-scheme:dark;--bg:#06110d;--panel:#0d2118;--panel2:#10291f;--line:#28513b;--green:#43e6a0;--mint:#baffdc;--gold:#e9c878;--text:#f4fff8;--muted:#a2bdad;--red:#ffb4a8}
 *{box-sizing:border-box}
 html{background:var(--bg);scroll-behavior:smooth}
-body{margin:0;min-height:100vh;padding:20px 14px 40px;color:var(--text);
- font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
- background:radial-gradient(ellipse at 50% -12%,#1a563b 0%,#0a2117 38%,#06110d 76%);}
-main{width:min(100%,680px);margin:auto}
-header{text-align:center;padding:20px 8px 24px}
-.mark{width:68px;height:68px;margin:0 auto 13px;border-radius:22px;display:grid;place-items:center;
- background:linear-gradient(145deg,#1d6b49,#0b2419);border:1px solid #4b9a70;
- box-shadow:0 10px 35px #0006,inset 0 1px #ffffff20;font-size:32px}
-.brand{font-size:clamp(28px,7vw,40px);font-weight:950;letter-spacing:2px;line-height:1.15}
-.tagline{margin:9px 0 0;color:var(--muted);font-size:14px}
-.panel{background:linear-gradient(155deg,#11291fef,#0a1b14f5);border:1px solid var(--line);
- border-radius:22px;padding:18px;margin:0 0 15px;box-shadow:var(--shadow)}
-.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
-.section-head h2{font-size:18px;margin:0;font-weight:850}
-.pill{font-size:11px;color:var(--mint);border:1px solid #2f7954;background:#103b28;
- padding:5px 10px;border-radius:30px;white-space:nowrap}
-.hint{margin:0 0 12px;color:var(--muted);font-size:12px;line-height:1.8}
-textarea{display:block;width:100%;height:190px;resize:vertical;padding:14px 15px;border-radius:15px;
- border:1px solid #315c45;background:#06140e;color:#effff5;outline:none;
- font:15px/1.9 ui-monospace,SFMono-Regular,Consolas,monospace;text-align:left;direction:ltr}
+body{margin:0;min-height:100vh;padding:14px 11px 40px;color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(ellipse at 50% -10%,#1b553a,#0a2117 40%,#06110d 78%)}
+main{width:min(100%,700px);margin:auto}
+header{text-align:center;padding:20px 8px 22px}
+.logo{width:68px;height:68px;margin:0 auto 12px;border-radius:22px;display:grid;place-items:center;background:linear-gradient(145deg,#206d49,#0b2419);border:1px solid #4b9a70;font-size:32px;box-shadow:0 10px 35px #0006}
+.brand{font-size:clamp(29px,7vw,41px);font-weight:950;letter-spacing:2px;line-height:1.2}
+.tagline{color:var(--muted);font-size:14px;margin:8px 0 0}
+.panel{background:linear-gradient(155deg,#11291fef,#0a1b14f5);border:1px solid var(--line);border-radius:21px;padding:16px;margin-bottom:13px;box-shadow:0 16px 40px #0004}
+.head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+h2{font-size:18px;margin:0;font-weight:850}
+.pill{font-size:11px;color:var(--mint);border:1px solid #347a54;background:#103b28;padding:5px 9px;border-radius:30px;white-space:nowrap}
+.hint{margin:0 0 11px;color:var(--muted);font-size:12px;line-height:1.9}
+textarea{width:100%;height:175px;resize:vertical;padding:13px;border-radius:14px;border:1px solid #315c45;background:#06140e;color:#effff5;outline:none;font:15px/1.9 ui-monospace,monospace;text-align:left;direction:ltr}
 textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #42e6a01c}
-textarea::placeholder{color:#6e8d7b}
-.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:12px}
-.metric{background:#071810;border:1px solid #1e4430;border-radius:15px;padding:11px 5px;text-align:center;min-width:0}
-.metric strong{display:block;font-size:25px;color:var(--mint);font-variant-numeric:tabular-nums}
-.metric span{display:block;font-size:11px;color:var(--muted);margin-top:3px}
-.settings{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.setting-label{font-size:14px;font-weight:750}
-select{background:#071810;color:var(--text);border:1px solid #315c45;border-radius:12px;padding:10px 13px;font:inherit;min-width:100px}
-.btn-row{display:flex;gap:10px;margin-top:14px}
-button{font:inherit;font-weight:850;border:0;border-radius:14px;padding:14px 16px;cursor:pointer;transition:transform .15s,filter .15s}
-button:active{transform:scale(.98)}
-button:disabled{opacity:.42;cursor:not-allowed;transform:none}
-.primary{flex:1;color:#062116;background:linear-gradient(110deg,#2cdb94,#a1ffd0);box-shadow:0 8px 25px #25d98d25}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:11px}
+.metric{background:#071810;border:1px solid #1e4430;border-radius:13px;padding:10px 3px;text-align:center;min-width:0}
+.metric b{display:block;color:var(--mint);font-size:24px;font-variant-numeric:tabular-nums}
+.metric span{font-size:10px;color:var(--muted)}
+.setting{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;font-weight:750}
+select{background:#071810;color:var(--text);border:1px solid #315c45;border-radius:11px;padding:9px 12px;font:inherit}
+.row{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}
+button{font:inherit;font-weight:850;border:0;border-radius:13px;padding:13px 12px;cursor:pointer;transition:transform .12s,opacity .12s}
+button:active{transform:scale(.985)}
+button:disabled{opacity:.4;cursor:not-allowed}
+.row button{flex:1}
+.primary{color:#062116;background:linear-gradient(110deg,#2cdb94,#a1ffd0);box-shadow:0 8px 22px #25d98d20}
 .secondary{background:#193b2b;border:1px solid #35654a;color:#eafff2}
 .ghost{background:transparent;border:1px solid #31523e;color:var(--muted)}
-.winner-area{display:none}
-.winner-area.show{display:block;animation:fadeUp .4s ease}
-@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-.winner-card{position:relative;overflow:hidden;text-align:center;border:1px solid #568765;border-radius:20px;
- padding:25px 15px 22px;background:radial-gradient(ellipse at 50% 0,#1b5638,#0a1b13 74%)}
-.winner-card:before,.winner-card:after{content:"✦";position:absolute;color:#e9c87866;font-size:30px}
-.winner-card:before{top:16px;right:20px}.winner-card:after{bottom:15px;left:20px}
-.winner-kicker{font-size:13px;color:#c8e8d5}
-.winner-cup{font-size:37px;margin:9px 0}
-.winner-name{font-size:clamp(25px,7vw,39px);font-weight:950;color:var(--mint);overflow-wrap:anywhere;line-height:1.35}
-.winner-sub{font-size:13px;color:#d5eddf;margin-top:9px}
-.result-list{display:grid;gap:8px;margin-top:12px}
-.result-row{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#071810;
- border:1px solid #234632;border-radius:12px;padding:10px 12px}
-.result-row b{color:var(--mint);overflow-wrap:anywhere}
-.result-row small{color:var(--muted);white-space:nowrap}
-.winner-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
-.winner-actions button{font-size:13px;padding:13px 9px}
-.save{background:#f1fff7;color:#092719}
-.status{min-height:20px;text-align:center;color:var(--muted);font-size:12px;margin-top:10px}
-.footer{text-align:center;color:#779684;font-size:11px;line-height:1.8;padding:4px 14px}
-@media(max-width:420px){body{padding:12px 10px 30px}.panel{padding:15px}.metrics{gap:6px}.metric span{font-size:10px}.winner-actions{grid-template-columns:1fr}}
+.status{min-height:20px;text-align:center;color:var(--muted);font-size:12px;line-height:1.7;margin-top:9px}
+.commit{display:none;margin-top:13px;padding:13px;border:1px solid #487653;border-radius:14px;background:#071810}
+.commit.show{display:block}
+.commit h3,.proof h3{margin:0 0 7px;color:var(--mint);font-size:14px}
+.commit p,.proof p{font-size:11px;line-height:1.8;color:var(--muted);margin:5px 0}
+.hash{direction:ltr;text-align:left;overflow-wrap:anywhere;word-break:break-all;color:#e2ffed;background:#04100a;border:1px solid #244833;border-radius:9px;padding:9px;font:11px/1.7 ui-monospace,monospace;user-select:text}
+.winner{display:none}
+.winner.show{display:block}
+.winner-card{text-align:center;border:1px solid #568765;border-radius:18px;padding:22px 12px;background:radial-gradient(ellipse at 50% 0,#1b5638,#0a1b13 74%)}
+.kicker{font-size:13px;color:#c8e8d5}
+.cup{font-size:36px;margin:9px}
+.winner-name{font-size:clamp(25px,7vw,39px);font-weight:950;color:var(--mint);overflow-wrap:anywhere}
+.winner-sub{font-size:13px;color:#d5eddf;margin-top:8px}
+.winners-list{display:grid;gap:7px;margin-top:10px}
+.winner-row{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#071810;border:1px solid #234632;border-radius:11px;padding:10px 12px}
+.winner-row b{color:var(--mint);overflow-wrap:anywhere}
+.winner-row small{color:var(--muted);white-space:nowrap}
+.proof{margin-top:12px;padding:13px;border:1px solid #37654a;border-radius:14px;background:#071810}
+.proof-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.proof-actions button{font-size:12px;padding:12px 7px}
+.explain{border:1px solid #3c6248;background:#0a1c13;border-radius:13px;padding:12px;margin-top:12px}
+.explain summary{cursor:pointer;color:var(--mint);font-weight:800;font-size:13px}
+.explain p,.explain li{font-size:11px;line-height:1.9;color:var(--muted)}
+.warning{color:var(--gold)!important}
+.footer{text-align:center;color:#829f8e;font-size:11px;line-height:1.9;padding:4px 14px}
+@media(max-width:390px){.panel{padding:13px}.metric span{font-size:9px}.proof-actions{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <main>
 <header>
- <div class="mark">🏆</div>
+ <div class="logo">🏆</div>
  <div class="brand">ZAEEM DRAW</div>
- <p class="tagline">سحب عشوائي • سريع • واضح</p>
+ <p class="tagline">سحب عشوائي • خطوات واضحة • نتيجة قابلة للتحقق</p>
 </header>
 
 <section class="panel">
- <div class="section-head">
-  <h2>قائمة المشاركين</h2>
-  <span class="pill">انسخ والصق مباشرة</span>
- </div>
- <p class="hint">ضع كل حساب في سطر مستقل. أي حساب يتكرر في القائمة يُستبعد بالكامل من السحب، ولا يحصل على فرصة واحدة.</p>
+ <div class="head"><h2>قائمة المشاركين</h2><span class="pill">كل حساب بسطر</span></div>
+ <p class="hint">الصق أسماء الحسابات كما هي. إذا ظهر الحساب أكثر من مرة، يُستبعد بالكامل ولا يدخل السحب.</p>
  <textarea id="entries" spellcheck="false" placeholder="@username&#10;@another_user&#10;@third_user"></textarea>
  <div class="metrics">
-  <div class="metric"><strong id="eligible">0</strong><span>مؤهلون للسحب</span></div>
-  <div class="metric"><strong id="excluded">0</strong><span>حسابات مكررة مستبعدة</span></div>
-  <div class="metric"><strong id="total">0</strong><span>إجمالي التعليقات</span></div>
+  <div class="metric"><b id="eligible">0</b><span>مؤهلون للسحب</span></div>
+  <div class="metric"><b id="excluded">0</b><span>حسابات مكررة مستبعدة</span></div>
+  <div class="metric"><b id="total">0</b><span>التعليقات المدخلة</span></div>
  </div>
+ <details class="explain">
+  <summary>شلون يتم احتساب المشاركين؟</summary>
+  <p>يعتمد البرنامج اسم الحساب بعد إزالة علامة @ والمسافات المحيطة، ويتجاهل اختلاف الأحرف الكبيرة والصغيرة. الحساب الذي يتكرر يُستبعد بالكامل. التعليقات الفارغة لا تُحتسب.</p>
+ </details>
 </section>
 
 <section class="panel">
- <div class="settings">
-  <span class="setting-label">عدد الفائزين</span>
+ <div class="setting"><span>عدد الفائزين</span>
   <select id="winnerCount" aria-label="عدد الفائزين">
-   <option value="1">فائز واحد</option>
-   <option value="2">فائزان</option>
-   <option value="3">3 فائزين</option>
-   <option value="4">4 فائزين</option>
-   <option value="5">5 فائزين</option>
+   <option value="1">فائز واحد</option><option value="2">فائزان</option><option value="3">3 فائزين</option><option value="4">4 فائزين</option><option value="5">5 فائزين</option>
   </select>
  </div>
- <div class="btn-row">
-  <button class="ghost" id="clear">مسح القائمة</button>
-  <button class="secondary" id="refresh">تحديث العدد</button>
- </div>
- <div class="btn-row">
-  <button class="primary" id="draw" disabled>🎲 ابدأ السحب</button>
+ <div class="row"><button class="ghost" id="clear">مسح القائمة</button><button class="secondary" id="refresh">تحديث العدد</button></div>
+ <div class="row"><button class="primary" id="prepare" disabled>① جهّز السحب واعرض البصمة</button></div>
+ <div class="commit" id="commitBox">
+  <h3>بصمة الجولة قبل إعلان النتيجة</h3>
+  <p>هذه البصمة مرتبطة بقائمة المشاركين المؤهلين، وعدد الفائزين، ووقت التجهيز، والقيمة العشوائية المخفية. انسخها أو صوّرها قبل الضغط على كشف الفائز.</p>
+  <div class="hash" id="commitHash"></div>
+  <div class="row"><button class="secondary" id="copyCommit">نسخ البصمة</button><button class="primary" id="reveal">② اكشف الفائز</button></div>
  </div>
  <div class="status" id="status" aria-live="polite"></div>
 </section>
 
-<section class="panel winner-area" id="winnerArea">
+<section class="panel winner" id="winnerArea">
  <div class="winner-card">
-  <div class="winner-kicker">النتيجة الرسمية للسحب</div>
-  <div class="winner-cup">🏆</div>
+  <div class="kicker">نتيجة السحب</div><div class="cup">🏆</div>
   <div class="winner-name" id="mainWinner">—</div>
   <div class="winner-sub">مبروك للفائز! ❤️</div>
  </div>
- <div class="result-list" id="resultList"></div>
- <div class="winner-actions">
-  <button class="save" id="saveStory">حفظ صورة الستوري</button>
-  <button class="secondary" id="drawAgain">سحب جديد من المتبقين</button>
+ <div class="winners-list" id="winnerList"></div>
+ <div class="proof">
+  <h3>بيانات التحقق من الجولة</h3>
+  <p>قيمة السحب العشوائية (تظهر بعد الكشف):</p><div class="hash" id="seedValue"></div>
+  <p>البصمة قبل الكشف:</p><div class="hash" id="commitBefore"></div>
+  <p>البصمة المحسوبة بعد الكشف:</p><div class="hash" id="commitAfter"></div>
+  <p id="verifyStatus"></p>
+  <p id="proofMeta"></p>
+  <p class="warning">للتأكد من أن البصمة كانت موجودة قبل إعلان النتيجة، احتفظ بصورة أو تسجيل شاشة للبصمة قبل الضغط على «اكشف الفائز». البصمة وحدها لا تثبت أن قائمة التعليقات الأصلية كاملة.</p>
+ </div>
+ <div class="proof-actions">
+  <button class="primary" id="saveStory">حفظ صورة الستوري</button>
+  <button class="secondary" id="saveProof">تنزيل ملف إثبات JSON</button>
+  <button class="secondary" id="drawAgain">جولة أخرى من الباقين</button>
+  <button class="ghost" id="newSession">بدء سحب جديد</button>
  </div>
 </section>
 
-<p class="footer">ZAEEM DRAW<br>الصورة بمقاس 1080 × 1920 — مناسبة لستوري إنستغرام</p>
+<p class="footer">ZAEEM DRAW<br>تُنفّذ القرعة على هذا الجهاز باستخدام مولّد عشوائي تشفيري من المتصفح وخوارزمية اختيار دون تكرار.</p>
 </main>
 
 <script>
 "use strict";
-const el = id => document.getElementById(id);
-let drawnWinners = [];
-let latestWinners = [];
+const $ = id => document.getElementById(id);
+const encoder = new TextEncoder();
+let drawn = new Set();
+let pending = null;
+let latest = [];
+let proof = null;
 
-function cleanUsername(value){
-  return value.trim().replace(/^@+/, "").toLocaleLowerCase();
-}
-function getParticipants(){
-  const lines = el("entries").value.split(/\r?\n/).map(v => v.trim()).filter(Boolean);
-  const counts = new Map();
-  const labels = new Map();
-
-  for(const line of lines){
-    const key = cleanUsername(line);
-    if(!key) continue;
-    counts.set(key, (counts.get(key) || 0) + 1);
-    if(!labels.has(key)) labels.set(key, "@" + line.replace(/^@+/, ""));
-  }
-
-  const eligible = [];
-  let excluded = 0;
-  for(const [key, count] of counts){
-    if(count === 1) eligible.push({key, label:labels.get(key)});
-    else excluded++;
-  }
-  return {total:lines.length, eligible, excluded};
+function normalized(s){return s.trim().replace(/^@+/,"").toLowerCase();}
+function getData(){
+ const lines=$("entries").value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+ const counts=new Map(),labels=new Map();
+ for(const line of lines){
+  const key=normalized(line); if(!key) continue;
+  counts.set(key,(counts.get(key)||0)+1);
+  if(!labels.has(key)) labels.set(key,"@"+line.replace(/^@+/,""));
+ }
+ const eligible=[],duplicates=[];
+ for(const [key,count] of counts){if(count===1)eligible.push({key,label:labels.get(key)});else duplicates.push(key);}
+ return {lines,eligible,duplicates};
 }
 function refresh(){
-  const data = getParticipants();
-  el("eligible").textContent = data.eligible.length;
-  el("excluded").textContent = data.excluded;
-  el("total").textContent = data.total;
-  el("draw").disabled = data.eligible.length === 0;
-  return data;
+ const d=getData();
+ $("eligible").textContent=d.eligible.length;
+ $("excluded").textContent=d.duplicates.length;
+ $("total").textContent=d.lines.length;
+ $("prepare").disabled=d.eligible.length===0;
+ return d;
 }
-function secureRandomIndex(max){
-  const array = new Uint32Array(1);
-  crypto.getRandomValues(array);
-  return Math.floor(array[0] / 4294967296 * max);
+function randomHex(bytes=32){
+ const a=new Uint8Array(bytes);crypto.getRandomValues(a);
+ return Array.from(a,x=>x.toString(16).padStart(2,"0")).join("");
 }
-function selectWinners(){
-  const data = refresh();
-  const remaining = data.eligible.filter(p => !drawnWinners.includes(p.key));
-  const requested = Number(el("winnerCount").value);
-  const count = Math.min(requested, remaining.length);
-  if(count === 0){
-    el("status").textContent = "ماكو مشاركين متبقين للسحب.";
-    return;
+async function sha256(text){
+ const out=await crypto.subtle.digest("SHA-256",encoder.encode(text));
+ return Array.from(new Uint8Array(out),b=>b.toString(16).padStart(2,"0")).join("");
+}
+function canonicalPayload(seed,keys,count,preparedAt){
+ return JSON.stringify({version:1,algorithm:"ZAEEM-DRAW-SHA256-REJECTION-V1",seed,eligibleKeys:keys,winnerCount:count,preparedAt});
+}
+function hexToBigInt(hex){return BigInt("0x"+hex);}
+async function deterministicIndex(seed,round,poolLength){
+ const range=1n<<256n,mod=BigInt(poolLength),limit=range-(range%mod);
+ for(let attempt=0;;attempt++){
+  const h=await sha256(seed+"|"+round+"|"+attempt);
+  const n=hexToBigInt(h);
+  if(n<limit)return Number(n%mod);
+ }
+}
+async function prepare(){
+ const d=refresh();
+ const pool=d.eligible.filter(p=>!drawn.has(p.key));
+ const count=Math.min(Number($("winnerCount").value),pool.length);
+ if(!count){$("status").textContent="ماكو مشاركين مؤهلين متبقين.";return;}
+ if(!crypto||!crypto.getRandomValues||!crypto.subtle){$("status").textContent="المتصفح لا يدعم أدوات التشفير المطلوبة. افتح الصفحة في Safari أو Chrome محدث.";return;}
+ const seed=randomHex(32);
+ const preparedAt=new Date().toISOString();
+ const keys=pool.map(p=>p.key);
+ const payload=canonicalPayload(seed,keys,count,preparedAt);
+ const commitment=await sha256(payload);
+ pending={seed,preparedAt,keys,pool,count,payload,commitment};
+ setLocked(true);
+ $("commitHash").textContent=commitment;
+ $("commitBox").classList.add("show");
+ $("reveal").disabled=false;
+ $("status").textContent="تم تجهيز الجولة. احفظ البصمة الآن قبل كشف النتيجة.";
+}
+async function reveal(){
+ if(!pending)return;
+ $("reveal").disabled=true;
+ const p=pending;
+ const pool=[...p.pool],winners=[];
+ for(let i=0;i<p.count;i++){
+  const index=await deterministicIndex(p.seed,i,pool.length);
+  winners.push(pool.splice(index,1)[0]);
+ }
+ const after=await sha256(p.payload);
+ const verified=after===p.commitment;
+ latest=winners;
+ winners.forEach(w=>drawn.add(w.key));
+ proof={
+  format:"ZAEEM-DRAW-PROOF-1",
+  algorithm:"ZAEEM-DRAW-SHA256-REJECTION-V1",
+  preparedAt:p.preparedAt,
+  revealedAt:new Date().toISOString(),
+  seed:p.seed,
+  eligibleKeys:p.keys,
+  eligibleDisplayNames:p.pool.map(x=>x.label),
+  winnerCount:p.count,
+  winners:winners.map(x=>({key:x.key,username:x.label})),
+  commitmentBeforeReveal:p.commitment,
+  commitmentRecomputedAfterReveal:after,
+  commitmentMatches:verified,
+  note:"This file lets others recompute the commitment and deterministic draw. It does not independently prove that the original comment list was complete or that the page code was unmodified."
+ };
+ $("mainWinner").textContent=winners[0].label;
+ const list=$("winnerList");list.replaceChildren();
+ winners.forEach((w,i)=>{const r=document.createElement("div");r.className="winner-row";const b=document.createElement("b");b.textContent=w.label;const s=document.createElement("small");s.textContent="الفائز "+(i+1);r.append(b,s);list.append(r);});
+ $("seedValue").textContent=p.seed;
+ $("commitBefore").textContent=p.commitment;
+ $("commitAfter").textContent=after;
+ $("verifyStatus").textContent=verified?"✓ تطابقت البصمتان: بيانات الجولة لم تتغير بعد تجهيز البصمة.":"⚠ لم تتطابق البصمتان؛ لا تعتمد هذه النتيجة.";
+ $("verifyStatus").style.color=verified?"#baffdc":"#ffb4a8";
+ $("proofMeta").textContent=`المؤهلون في هذه الجولة: ${p.pool.length} • عدد الفائزين: ${p.count} • وقت التجهيز: ${p.preparedAt}`;
+ $("proofMeta").textContent += " • الخوارزمية: SHA-256 مع اختيار دون إرجاع";
+ $("winnerArea").classList.add("show");
+ $("status").textContent=verified?"تم كشف النتيجة واجتازت مطابقة البصمة.":"تعذر التحقق من البصمة.";
+ $("winnerArea").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function setLocked(locked){
+ $("entries").disabled=locked;
+ $("winnerCount").disabled=locked;
+ $("refresh").disabled=locked;
+ $("clear").disabled=locked;
+ $("entries").style.opacity=locked?".72":"1";
+}
+function resetAll(){
+ drawn.clear();latest=[];pending=null;proof=null;setLocked(false);
+ $("winnerArea").classList.remove("show");$("commitBox").classList.remove("show");
+ $("status").textContent="تم تصفير الجولة.";refresh();
+}
+function downloadBlob(blob,name){
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");a.href=url;a.download=name;
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+function createStoryBlob(){
+ return new Promise((resolve,reject)=>{
+  const canvas=document.createElement("canvas");canvas.width=1080;canvas.height=1920;
+  const ctx=canvas.getContext("2d");if(!ctx){reject(new Error("Canvas unavailable"));return;}
+  const grad=ctx.createLinearGradient(0,0,1080,1920);
+  grad.addColorStop(0,"#06150e");grad.addColorStop(.48,"#12452f");grad.addColorStop(1,"#030a07");
+  ctx.fillStyle=grad;ctx.fillRect(0,0,1080,1920);
+  const glow=ctx.createRadialGradient(540,650,20,540,650,680);
+  glow.addColorStop(0,"rgba(69,239,157,.23)");glow.addColorStop(1,"rgba(69,239,157,0)");
+  ctx.fillStyle=glow;ctx.fillRect(0,0,1080,1450);
+  ctx.strokeStyle="rgba(179,255,213,.42)";ctx.lineWidth=3;ctx.beginPath();ctx.roundRect(62,62,956,1796,42);ctx.stroke();
+  ctx.textAlign="center";ctx.direction="rtl";
+  ctx.fillStyle="#b8ffda";ctx.font="bold 48px Arial";ctx.fillText("ZAEEM DRAW",540,260);
+  ctx.fillStyle="#fff";ctx.font="bold 88px Arial";ctx.fillText("مبروك للفائز",540,600);
+  ctx.fillStyle="#e9c878";ctx.font="76px Arial";ctx.fillText("🏆",540,760);
+  let size=88;ctx.font=`bold ${size}px Arial`;
+  while(ctx.measureText(latest[0].label).width>850&&size>38){size-=3;ctx.font=`bold ${size}px Arial`;}
+  ctx.fillStyle="#a8ffd0";ctx.fillText(latest[0].label,540,960);
+  if(latest.length>1){
+   ctx.fillStyle="#fff";ctx.font="bold 35px Arial";ctx.fillText("الفائزون",540,1120);
+   ctx.font="32px Arial";latest.slice(1).forEach((w,i)=>ctx.fillText(`${i+2}. ${w.label}`,540,1190+i*62));
   }
-  const pool = [...remaining];
-  latestWinners = [];
-  for(let i=0;i<count;i++){
-    const index = secureRandomIndex(pool.length);
-    const [chosen] = pool.splice(index,1);
-    latestWinners.push(chosen);
-    drawnWinners.push(chosen.key);
+  ctx.fillStyle="#d2efde";ctx.font="36px Arial";ctx.fillText("تم الاختيار بشكل عشوائي",540,1510);
+  ctx.fillStyle="#a7d9bb";ctx.font="bold 31px Arial";ctx.fillText("شكراً لكل المشاركين ❤️",540,1660);
+  ctx.fillStyle="#6f9d81";ctx.font="24px Arial";ctx.fillText("ALZAEEM",540,1760);
+  canvas.toBlob(blob=>blob?resolve(blob):reject(new Error("PNG creation failed")),"image/png");
+ });
+}
+async function saveStory(){
+ if(!latest.length)return;
+ const button=$("saveStory");button.disabled=true;
+ $("status").textContent="جاري تجهيز صورة الستوري...";
+ try{
+  const blob=await createStoryBlob();
+  const file=new File([blob],"zaeem-draw-winner.png",{type:"image/png"});
+  if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
+   await navigator.share({files:[file],title:"ZAEEM DRAW"});
+   $("status").textContent="اختر «حفظ الصورة» من قائمة المشاركة لحفظها في الصور.";
+  }else{
+   downloadBlob(blob,"zaeem-draw-winner.png");
+   $("status").textContent="بدأ تنزيل الصورة. افتح التنزيلات ثم احفظ الصورة في ألبوم الصور.";
   }
-  showWinners();
-  el("status").textContent = count < requested
-    ? `تم سحب ${count} فقط لعدم توفر مشاركين أكثر.`
-    : "تم السحب بنجاح — بالتوفيق للفائزين!";
+ }catch(e){
+  if(e.name==="AbortError")$("status").textContent="تم إلغاء المشاركة.";
+  else $("status").textContent="لم يكتمل الحفظ. افتح الموقع في Safari مباشرة وجرّب مرة أخرى.";
+ }finally{button.disabled=false;}
 }
-function showWinners(){
-  el("mainWinner").textContent = latestWinners[0]?.label || "—";
-  const list = el("resultList");
-  list.replaceChildren();
-  latestWinners.forEach((winner,index)=>{
-    const row = document.createElement("div");
-    row.className = "result-row";
-    const name = document.createElement("b");
-    name.textContent = winner.label;
-    const number = document.createElement("small");
-    number.textContent = `الفائز ${index+1}`;
-    row.append(name,number);
-    list.append(row);
-  });
-  el("winnerArea").classList.add("show");
-  el("winnerArea").scrollIntoView({behavior:"smooth",block:"nearest"});
+function saveProof(){
+ if(!proof)return;
+ downloadBlob(new Blob([JSON.stringify(proof,null,2)],{type:"application/json"}),"zaeem-draw-proof.json");
+ $("status").textContent="تم تنزيل ملف الإثبات JSON.";
 }
-function resetDraw(){
-  drawnWinners = [];
-  latestWinners = [];
-  el("winnerArea").classList.remove("show");
-  el("status").textContent = "تم تصفير السحب. القائمة ما زالت محفوظة.";
-  refresh();
+async function copyCommit(){
+ if(!pending)return;
+ try{await navigator.clipboard.writeText(pending.commitment);$("status").textContent="تم نسخ البصمة.";}
+ catch(e){$("status").textContent="اضغط مطولاً على البصمة لنسخها.";}
 }
-function saveStory(){
-  if(!latestWinners.length) return;
-  const canvas = document.createElement("canvas");
-  canvas.width = 1080;
-  canvas.height = 1920;
-  const ctx = canvas.getContext("2d");
-
-  const bg = ctx.createLinearGradient(0,0,1080,1920);
-  bg.addColorStop(0,"#06150e");
-  bg.addColorStop(.48,"#12452f");
-  bg.addColorStop(1,"#030a07");
-  ctx.fillStyle = bg;
-  ctx.fillRect(0,0,1080,1920);
-
-  const glow = ctx.createRadialGradient(540,660,20,540,660,680);
-  glow.addColorStop(0,"rgba(69,239,157,.23)");
-  glow.addColorStop(1,"rgba(69,239,157,0)");
-  ctx.fillStyle = glow;
-  ctx.fillRect(0,0,1080,1450);
-
-  ctx.strokeStyle="rgba(179,255,213,.42)";
-  ctx.lineWidth=3;
-  ctx.beginPath();
-  ctx.roundRect(62,62,956,1796,42);
-  ctx.stroke();
-
-  ctx.textAlign="center";
-  ctx.direction="rtl";
-  ctx.fillStyle="#b8ffda";
-  ctx.font="bold 48px Arial";
-  ctx.fillText("ZAEEM DRAW",540,260);
-
-  ctx.fillStyle="#ffffff";
-  ctx.font="bold 88px Arial";
-  ctx.fillText("مبروك للفائز",540,600);
-
-  ctx.fillStyle="#e9c878";
-  ctx.font="76px Arial";
-  ctx.fillText("🏆",540,760);
-
-  const first = latestWinners[0].label;
-  let size = 88;
-  ctx.font = `bold ${size}px Arial`;
-  while(ctx.measureText(first).width > 850 && size > 38){
-    size -= 3;
-    ctx.font = `bold ${size}px Arial`;
-  }
-  ctx.fillStyle="#a8ffd0";
-  ctx.fillText(first,540,960);
-
-  if(latestWinners.length > 1){
-    ctx.fillStyle="#ffffff";
-    ctx.font="bold 35px Arial";
-    ctx.fillText("الفائزون",540,1120);
-    ctx.font="32px Arial";
-    latestWinners.slice(1).forEach((w,i)=>{
-      ctx.fillText(`${i+2}. ${w.label}`,540,1190+i*62);
-    });
-  }
-  ctx.fillStyle="#d2efde";
-  ctx.font="36px Arial";
-  ctx.fillText("تم الاختيار بشكل عشوائي",540,1510);
-  ctx.fillStyle="#a7d9bb";
-  ctx.font="bold 31px Arial";
-  ctx.fillText("شكراً لكل المشاركين ❤️",540,1660);
-  ctx.fillStyle="#6f9d81";
-  ctx.font="24px Arial";
-  ctx.fillText("ALZAEEM",540,1760);
-
-  const link=document.createElement("a");
-  link.download="zaeem-draw-winner.png";
-  link.href=canvas.toDataURL("image/png");
-  link.click();
-}
-
-el("entries").addEventListener("input",()=>{
-  drawnWinners=[];
-  latestWinners=[];
-  el("winnerArea").classList.remove("show");
-  el("status").textContent="";
-  refresh();
-});
-el("refresh").addEventListener("click",()=>{
-  const data=refresh();
-  el("status").textContent=`تم تحديث القائمة: ${data.eligible.length} مؤهلين.`;
-});
-el("clear").addEventListener("click",()=>{
-  el("entries").value="";
-  resetDraw();
-  el("status").textContent="تم مسح القائمة بالكامل.";
-});
-el("draw").addEventListener("click",selectWinners);
-el("drawAgain").addEventListener("click",selectWinners);
-el("saveStory").addEventListener("click",saveStory);
+$("entries").addEventListener("input",()=>{resetAll();$("status").textContent="تغيّرت القائمة؛ أُلغيت الجولة السابقة ويجب تجهيز بصمة جديدة.";});
+$("refresh").onclick=()=>{const d=refresh();$("status").textContent=`تم تحديث العدد: ${d.eligible.length} مؤهلين.`;};
+$("clear").onclick=()=>{$("entries").value="";resetAll();$("status").textContent="تم مسح القائمة."};
+$("prepare").onclick=prepare;$("reveal").onclick=reveal;
+$("copyCommit").onclick=copyCommit;$("saveStory").onclick=saveStory;$("saveProof").onclick=saveProof;
+$("drawAgain").onclick=prepare;$("newSession").onclick=resetAll;
 refresh();
 </script>
 </body>
